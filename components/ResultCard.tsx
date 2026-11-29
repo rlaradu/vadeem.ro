@@ -11,11 +11,9 @@ import type { DailyQuestion } from "@/lib/types";
 import Explanation from "./Explanation";
 import Icon from "./Icon";
 import Pip from "./Pip";
-import Polaroid from "./Polaroid";
 
 /**
- * Result of a single question. Same structure as the question screen: the
- * polaroid stays small on the right, the score sits on the left. `action` is the
+ * Result of a single question. The question, the score and the two numbers; `action` is the
  * "next" button: under everything on a phone, next to the numbers on wide screens
  * (see .result-grid in globals.css), so the whole result fits on one screen.
  */
@@ -32,58 +30,38 @@ export default function ResultCard({
   const dir = guessDirection(guess, question.correct_answer);
   const exact = factor < 1.005;
 
-  // Scorul e cât de mare permite ecranul, dar nu mai lat decât coloana din stânga (altfel ar intra sub poză).
+  // Scorul e cât de mare permite ecranul, dar nu mai lat decât cardul.
   const scoreText = formatFactor(factor);
   const scoreStyle = {
-    fontSize: `min(var(--score-size), calc(var(--score-col) / ${emWidth(scoreText).toFixed(2)}))`,
+    fontSize: `min(var(--score-size), calc(var(--card-inner) / ${emWidth(scoreText).toFixed(2)}))`,
   } satisfies CSSProperties;
 
   return (
     <div className="result-grid animate-rise">
       <div className="result-top">
-        {/* Pe telefon întrebarea stă pe toată lățimea, deasupra scorului (mai puține rânduri); pe ecrane late, lângă poză. */}
-        <p className="mb-1.5 text-xs font-bold leading-snug tracking-tight sm:hidden">
-          {question.question_text}
-        </p>
+        <p className="text-xs font-bold leading-snug tracking-tight sm:text-base">{question.question_text}</p>
 
-        <div className="flex items-start justify-between gap-3 sm:gap-6">
-          <div className="min-w-0 flex-1">
-            <p className="hidden text-base font-bold leading-snug tracking-tight sm:block">
-              {question.question_text}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] font-bold uppercase text-white/70 sm:mt-3 sm:text-xs">
-              <span className="tracking-[0.2em]">{"// scor"}</span>
-              <span className="flex items-center gap-2 tracking-widest text-white/85">
-                <Pip score={scoreFromFactor(factor)} className="h-3.5 w-3.5" />
-                {exact ? (
-                  "exact"
-                ) : (
-                  <span className="flex items-center gap-1">
-                    <Icon name={dir === "over" ? "up" : "down"} className="h-3.5 w-3.5" />
-                    {dir === "over" ? "prea mult" : "prea puțin"}
-                  </span>
-                )}
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] font-bold uppercase text-white/70 sm:mt-3 sm:text-xs">
+          <span className="tracking-[0.2em]">{"// scor"}</span>
+          <span className="flex items-center gap-2 tracking-widest text-white/85">
+            <Pip score={scoreFromFactor(factor)} className="h-3.5 w-3.5" />
+            {exact ? (
+              "exact"
+            ) : (
+              <span className="flex items-center gap-1">
+                <Icon name={dir === "over" ? "up" : "down"} className="h-3.5 w-3.5" />
+                {dir === "over" ? "prea mult" : "prea puțin"}
               </span>
-            </div>
-            <div
-              style={scoreStyle}
-              className="animate-pop mt-1 whitespace-nowrap font-display font-black leading-none tracking-tight"
-            >
-              {scoreText}
-            </div>
-          </div>
-
-          <Polaroid
-            src={question.image_url}
-            seed={question.id + question.question_text}
-            alt={question.question_text}
-            // Pe telefon poza e mai mică aici decât la întrebare: altfel e mai înaltă decât scorul și lasă un gol.
-            className="mt-1 w-[min(22vw,5.5rem)] shrink-0 sm:w-[var(--polaroid-w)]"
-          />
+            )}
+          </span>
+        </div>
+        <div
+          style={scoreStyle}
+          className="animate-pop mt-1 whitespace-nowrap font-display font-black leading-none tracking-tight"
+        >
+          {scoreText}
         </div>
       </div>
-
       <dl className="result-tiles grid grid-cols-[auto_minmax(0,1fr)] gap-2 sm:grid-cols-2 sm:gap-3">
         <div className="rounded-2xl bg-black/20 px-3 py-1.5 sm:px-4 sm:py-2.5">
           <dt className="font-mono text-[10px] font-bold uppercase tracking-widest text-white/70 sm:text-[11px]">

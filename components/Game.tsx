@@ -14,7 +14,6 @@ import { useGameState } from "@/lib/useGameState";
 import type { DailyQuestion } from "@/lib/types";
 import Icon from "./Icon";
 import InputForm from "./InputForm";
-import Polaroid from "./Polaroid";
 import Progress from "./Progress";
 import QuestionCard from "./QuestionCard";
 import ResultCard from "./ResultCard";
@@ -237,18 +236,9 @@ export default function Game({ date: archiveDate }: { date?: string }) {
     <QuestionCard fit headerRight={headerRight}>
       <Progress total={questions.length} scores={scores} current={next.position} />
       <div key={next.id} className="animate-rise">
-        <div>
-          <Polaroid
-            src={next.image_url}
-            seed={next.id + next.question_text}
-            alt={next.question_text}
-            className="float-right mb-2 ml-3 w-[var(--polaroid-w)] sm:ml-6"
-          />
-          <h1 className="q-title" data-len={titleLength(next.question_text)}>
-            {next.question_text}
-          </h1>
-          <div className="clear-both" />
-        </div>
+        <h1 className="q-title" data-len={titleLength(next.question_text)}>
+          {next.question_text}
+        </h1>
         <div className="mt-3 sm:mt-4">
           <InputForm
             unit={next.unit}

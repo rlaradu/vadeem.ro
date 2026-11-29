@@ -20,7 +20,6 @@ import Histogram from "./Histogram";
 import Icon from "./Icon";
 import Pip from "./Pip";
 import QuestionCard from "./QuestionCard";
-import QuestionImage from "./QuestionImage";
 import ShareButton from "./ShareButton";
 
 interface Stats {
@@ -145,12 +144,6 @@ export default function Summary({
             {rows.map(({ q, e, factor, dir }) => (
               <details key={q.id} className="group py-1 sm:py-1.5">
                 <summary className="flex cursor-pointer list-none items-center gap-3">
-                  <QuestionImage
-                    src={q.image_url}
-                    seed={q.id + q.question_text}
-                    alt=""
-                    className="h-8 w-8 shrink-0 !rounded-lg sm:h-11 sm:w-11"
-                  />
                   <span className="line-clamp-2 min-w-0 flex-1 break-words text-xs font-bold leading-snug sm:text-sm">
                     {q.question_text}
                   </span>
