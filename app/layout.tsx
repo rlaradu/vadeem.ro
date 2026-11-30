@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import ConsentBanner from "@/components/ConsentBanner";
+import HolidayDecor from "@/components/HolidayDecor";
 import { Courier_Prime, Inter } from "next/font/google";
 import { SiteFooter, SiteHeader } from "@/components/SiteNav";
 import "./globals.css";
@@ -141,6 +142,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Coloană flex: cardurile de joc se centrează vertical în spațiul rămas (my-auto). */}
         <main className="flex flex-1 flex-col">{children}</main>
         <SiteFooter />
+        <HolidayDecor />
         <ConsentBanner />
       </body>
     </html>

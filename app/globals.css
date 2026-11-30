@@ -492,3 +492,38 @@ h1,
   fill: var(--map-target);
   stroke: #fff;
 }
+
+/* ---------- Decor de 1 Decembrie (activ doar în acea zi; vezi lib/holiday.ts) ---------- */
+.holiday-bar {
+  background: linear-gradient(90deg, #002b7f 0 33.33%, #fcd116 33.33% 66.66%, #ce1126 66.66% 100%);
+}
+@keyframes confetti-fall {
+  from {
+    transform: translateY(-8vh) rotate(0deg);
+    opacity: 0.95;
+  }
+  to {
+    transform: translateY(108vh) rotate(540deg);
+    opacity: 0.9;
+  }
+}
+.confetti {
+  animation: confetti-fall linear infinite;
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  .confetti {
+    display: none;
+  }
+}
+/* punctele din antetul cardului: albastru, galben, roșu (cu inel alb, ca să se vadă pe cardul roșu) */
+html[data-holiday="1dec"] .card-dots i:nth-child(1) {
+  background: #2b5fd9;
+}
+html[data-holiday="1dec"] .card-dots i:nth-child(2) {
+  background: #fcd116;
+}
+html[data-holiday="1dec"] .card-dots i:nth-child(3) {
+  background: #ce1126;
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.9);
+}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import GameStatus, { type GameId } from "@/components/GameStatus";
+import HolidayText from "@/components/HolidayText";
 import Icon from "@/components/Icon";
 import PageTitle from "@/components/PageTitle";
 import QuestionCard from "@/components/QuestionCard";
@@ -46,7 +47,10 @@ export default function Home() {
   return (
     <QuestionCard fit headerRight="~/jocuri">
       <PageTitle tight label="jocuri zilnice" title="Alege jocul zilei">
-        Câte un joc nou în fiecare zi. Fără Google.
+        <HolidayText
+          normal="Câte un joc nou în fiecare zi. Fără Google."
+          holiday="La mulți ani, România! Azi e Ziua Națională."
+        />
       </PageTitle>
 
       {/* Pe telefon cardurile stau unul sub altul; pe ecrane late, alăturate (încap mai ușor pe ecran). */}
