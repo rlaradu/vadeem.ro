@@ -527,3 +527,99 @@ html[data-holiday="1dec"] .card-dots i:nth-child(3) {
   background: #ce1126;
   box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.9);
 }
+
+
+/* ---------- Decor de Crăciun (15–27 decembrie sau NEXT_PUBLIC_CHRISTMAS_PREVIEW=1; vezi lib/holiday.ts) ---------- */
+/*
+ * Ghirlanda: fiecare strat e o imagine SVG repetată pe orizontală (vezi HolidayDecor.tsx).
+ * Firul stă fix; cele patru culori de beculețe sunt straturi separate care pâlpâie pe rând.
+ */
+.xmas-lights {
+  height: 24px;
+  background-repeat: repeat-x;
+  background-position: 0 0;
+  background-size: 84px 23.5px;
+}
+@media (max-width: 640px) {
+  .xmas-lights {
+    background-size: 64px 18px;
+  }
+}
+.xmas-bulbs {
+  animation: bulb-glow 3.2s ease-in-out infinite;
+}
+@keyframes bulb-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  45%,
+  60% {
+    opacity: 1;
+  }
+}
+
+/*
+ * Fulgii: trei mișcări suprapuse, pe trei elemente (cădere / legănare / rotire), ca să nu se
+ * bată între ele. Culoarea vine din `color` (albastru-cenușiu pe tema deschisă, alb pe cea închisă).
+ */
+.snow {
+  color: #6f97bb;
+  animation: snow-fall linear infinite;
+}
+.dark .snow {
+  color: #eaf3fc;
+}
+.snow-sway {
+  animation: snow-sway ease-in-out infinite alternate;
+}
+.snow-spin {
+  display: block;
+  animation: snow-spin linear infinite;
+}
+@keyframes snow-fall {
+  from {
+    transform: translate3d(0, -30px, 0);
+  }
+  to {
+    transform: translate3d(0, calc(100vh + 30px), 0);
+  }
+}
+@keyframes snow-sway {
+  from {
+    transform: translateX(calc(var(--sway, 24px) * -1));
+  }
+  to {
+    transform: translateX(var(--sway, 24px));
+  }
+}
+@keyframes snow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(var(--spin, 360deg));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+  .xmas-bulbs {
+    animation: none;
+    opacity: 0.9;
+  }
+}
+/* punctele din antetul cardului: roșu, auriu, verde (cu inel alb, ca să se vadă pe orice card) */
+html[data-holiday="christmas"] .card-dots i:nth-child(1) {
+  background: #d93a28;
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.9);
+}
+html[data-holiday="christmas"] .card-dots i:nth-child(2) {
+  background: #f2c14e;
+}
+html[data-holiday="christmas"] .card-dots i:nth-child(3) {
+  background: #3fae78;
+}
+
+
